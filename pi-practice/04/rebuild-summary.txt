@@ -1,0 +1,24 @@
+摘录：本机 WSL 的真实重编日志，保留版本、构建和退出码。
+
+=== Baseline version ===
+1.5.2
+1.5.2
+=== Practice 04 rebuild ===
+> pi-monorepo@0.0.3 build:offline
+> @earendil-works/pi-telemetry@1.5.2 build
+> @earendil-works/pi-schema@1.5.2 build
+> @earendil-works/chord@1.5.2 build
+> @earendil-works/pi-tui@1.5.2 build
+> @earendil-works/pi-codemode@1.5.2 build
+> @earendil-works/pi-mcp@1.5.2 build
+> @earendil-works/pi-ai@1.5.2 build:offline
+> @earendil-works/pi-ai@1.5.2 check:model-data
+> @earendil-works/pi-durable@1.5.2 build
+> @earendil-works/pi-env@1.5.2 build
+> @earendil-works/pi-agent-core@1.5.2 build
+> @earendil-works/pi-coding-agent@1.5.2 build
+> @earendil-works/pi-coding-agent@1.5.2 build:unbundled
+> @earendil-works/pi-coding-agent@1.5.2 copy-assets
+Built packages/coding-agent/dist/bundle (84 files, 9.4 MiB)
+Rebuild exit code: 0
+1.5.2

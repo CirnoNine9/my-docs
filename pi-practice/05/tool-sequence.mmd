@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant U as 用户
+    participant S as Pi 界面／会话
+    participant A as Agent
+    participant M as 模型适配与远程模型
+    participant R as 本地 read 工具
+    U->>S: 请求读取 practice4.txt
+    S->>A: onSubmit 经会话层进入 Agent.prompt
+    A->>M: streamFunction：第 1 次请求
+    M-->>A: 调用 read，读取第 1–3 行
+    A->>R: read：offset=1，limit=3
+    Note over R: 默认文件读取走 readLocalFileChunks 与 selectLinesFromStream
+    R-->>A: 返回前 3 行
+    Note over A: currentContext.messages.push(result)
+    A->>M: 第 2 次请求，包含第 1 次工具结果
+    M-->>A: 再次调用 read
+    A->>R: read：offset=4，limit=1
+    R-->>A: 返回第 4 行的结果
+    Note over A: 再写入一次工具结果
+    A->>M: 第 3 次请求，包含两次工具结果
+    M-->>A: 回复前三行
+    A-->>S: message_update 与 message_end
+    S-->>U: 渲染回复
